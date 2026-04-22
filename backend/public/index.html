@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsPortal Admin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="css/admin.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner">
+            <i class="fas fa-newspaper"></i>
+            <p>Loading NewsPortal Admin...</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-newspaper"></i>
+                <h1>NewsPortal Admin</h1>
+                <p>Sign in to manage your news portal</p>
+            </div>
+
+            <div class="alert alert-info" style="margin-bottom: 1.5rem; padding: 1rem; background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; color: #1565c0;">
+                <div style="font-weight: 600; margin-bottom: 0.5rem;">
+                    <i class="fas fa-info-circle"></i> Default Admin Credentials
+                </div>
+                <div style="font-family: monospace; font-size: 0.9rem;">
+                    <strong>Email:</strong> admin@newsportal.com<br>
+                    <strong>Password:</strong> admin123
+                </div>
+                <div style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.8;">
+                    Please change these credentials after first login!
+                </div>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" value="admin@newsportal.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" value="admin123" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span class="btn-text">Sign In</span>
+                    <i class="fas fa-spinner fa-spin btn-loading" style="display: none;"></i>
+                </button>
+                
+                <div id="loginError" class="error-message" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Admin Interface -->
+    <div id="adminInterface" class="admin-container" style="display: none;">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-newspaper"></i>
+                    <div class="sidebar-title">NewsPortal</div>
+                </div>
+            </div>
+
+            <div class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <div class="nav-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="nav-text">Dashboard</div>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="articles">
+                        <div class="nav-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="nav-text">Articles</div>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="categories">
+                        <div class="nav-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="nav-text">Categories</div>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="comments">
+                        <div class="nav-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="nav-text">Comments</div>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="media">
+                        <div class="nav-icon">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <div class="nav-text">Media</div>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="live-news">
+                        <div class="nav-icon">
+                            <i class="fas fa-broadcast-tower"></i>
+                        </div>
+                        <div class="nav-text">Live News</div>
+                    </a>
+                </div>
+                <div class="nav-item admin-only">
+                    <a href="#" class="nav-link" data-page="users">
+                        <div class="nav-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="nav-text">Users</div>
+                    </a>
+                </div>
+                <div class="nav-item admin-only">
+                    <a href="#" class="nav-link" data-page="settings">
+                        <div class="nav-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="nav-text">Settings</div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="header-title" id="pageTitle">Dashboard</h1>
+
+                <div class="header-right">
+                    <a href="http://localhost:5500" target="_blank" class="btn btn-secondary header-btn">
+                        <i class="fas fa-external-link-alt"></i>
+                        View Frontend
+                    </a>
+                    <div class="user-profile" id="userProfile">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-name" id="userName">Admin User</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="content">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page active">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalArticles">0</h3>
+                                <p>Total Articles</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalViews">0</h3>
+                                <p>Total Views</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="pendingComments">0</h3>
+                                <p>Pending Comments</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon danger">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalUsers">0</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Quick Actions</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-actions-grid">
+                                <button class="quick-action-btn" onclick="adminApp.loadPage('articles')">
+                                    <div class="quick-action-icon">
+                                        <i class="fas fa-plus"></i>
+                                    </div>
+                                    <div class="quick-action-text">
+                                        <h4>New Article</h4>
+                                        <p>Create a new news article</p>
+                                    </div>
+                                </button>
+
+                                <button class="quick-action-btn" onclick="adminApp.loadPage('media')">
+                                    <div class="quick-action-icon">
+                                        <i class="fas fa-upload"></i>
+                                    </div>
+                                    <div class="quick-action-text">
+                                        <h4>Upload Media</h4>
+                                        <p>Add images and files</p>
+                                    </div>
+                                </button>
+
+                                <button class="quick-action-btn" onclick="adminApp.loadPage('categories')">
+                                    <div class="quick-action-icon">
+                                        <i class="fas fa-tags"></i>
+                                    </div>
+                                    <div class="quick-action-text">
+                                        <h4>Manage Categories</h4>
+                                        <p>Organize news topics</p>
+                                    </div>
+                                </button>
+
+                                <button class="quick-action-btn" onclick="window.open('http://localhost:5500', '_blank')">
+                                    <div class="quick-action-icon">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <div class="quick-action-text">
+                                        <h4>View Frontend</h4>
+                                        <p>See your news portal</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Recent Articles -->
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Recent Articles</h3>
+                                <button class="btn btn-primary btn-sm" onclick="adminApp.loadPage('articles')">
+                                    <i class="fas fa-list"></i>
+                                    View All
+                                </button>
+                            </div>
+                            <div class="card-content">
+                                <div id="recentActivity">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        Loading recent articles...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popular Articles -->
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Popular Articles</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="adminApp.loadPage('articles')">
+                                    <i class="fas fa-chart-line"></i>
+                                    View Analytics
+                                </button>
+                            </div>
+                            <div class="card-content">
+                                <div id="popularArticles" class="popular-list">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        Loading popular articles...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Articles Page -->
+                <div id="articlesPage" class="page">
+                    <div class="page-header">
+                        <h2>Articles Management</h2>
+                        <button class="btn btn-primary" id="newArticleBtn">
+                            <i class="fas fa-plus"></i>
+                            New Article
+                        </button>
+                    </div>
+                    
+                    <div class="content-filters">
+                        <div class="filter-group">
+                            <select id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="published">Published</option>
+                                <option value="draft">Draft</option>
+                                <option value="archived">Archived</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select id="categoryFilter">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <input type="text" id="searchFilter" placeholder="Search articles...">
+                        </div>
+                    </div>
+                    
+                    <div id="articlesTable" class="data-table">
+                        <!-- Articles table will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Other pages will be added here -->
+                <div id="categoriesPage" class="page">
+                    <div class="page-header">
+                        <h2>Categories Management</h2>
+                        <button class="btn btn-primary" id="newCategoryBtn">
+                            <i class="fas fa-plus"></i>
+                            New Category
+                        </button>
+                    </div>
+                    <div id="categoriesTable" class="data-table">
+                        <!-- Categories table will be loaded here -->
+                    </div>
+                </div>
+
+
+
+                <div id="mediaPage" class="page">
+                    <div class="page-header">
+                        <h2>Media Library</h2>
+                        <button class="btn btn-primary" id="uploadMediaBtn">
+                            <i class="fas fa-upload"></i>
+                            Upload Media
+                        </button>
+                    </div>
+                    <div id="mediaGrid" class="media-grid">
+                        <!-- Media grid will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="usersPage" class="page">
+                    <div class="page-header">
+                        <h2>Users Management</h2>
+                        <button class="btn btn-primary" id="newUserBtn">
+                            <i class="fas fa-plus"></i>
+                            New User
+                        </button>
+                    </div>
+                    <div id="usersTable" class="data-table">
+                        <!-- Users table will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="live-newsPage" class="page">
+                    <div class="page-header">
+                        <h2>Live News Management</h2>
+                        <button class="btn btn-primary" id="newLiveNewsBtn">
+                            <i class="fas fa-plus"></i>
+                            New Live News
+                        </button>
+                    </div>
+                    <div id="liveNewsTable" class="data-table">
+                        <!-- Live News table will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="commentsPage" class="page">
+                    <div class="page-header">
+                        <h2>Comments Management</h2>
+                        <div class="page-actions">
+                            <select id="commentsStatusFilter" class="form-control">
+                                <option value="">All Comments</option>
+                                <option value="pending">Pending Approval</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="commentsTable" class="data-table">
+                        <!-- Comments table will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="settingsPage" class="page">
+                    <div class="page-header">
+                        <h2>Settings</h2>
+                    </div>
+                    <div class="settings-content">
+                        <!-- Settings will be loaded here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals will be added dynamically -->
+    <div id="modalContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/articles.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/comments.js"></script>
+    <script src="js/media.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/live-news.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
